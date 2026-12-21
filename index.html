@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c44708">
+<title>Catálogo | César Móveis</title>
+<style>
+:root{--orange:#c44708;--deep:#963300;--ink:#29221d;--muted:#6e6259;--paper:#fff9f2;--line:#eadacb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f18b4b;outline-offset:3px}
+[hidden]{display:none!important}.wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+.bar{background:#32231b;color:#fff4e8}.bar .wrap,.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}.bar .wrap{min-height:36px;font-size:12px}.bar-links,.header-links,.filters,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar-links{gap:17px}.bar a:hover,.header-links a:hover{text-decoration:underline}
+.header{background:white;border-bottom:3px solid var(--orange)}.header .wrap{min-height:76px}.brand{display:flex;align-items:center;gap:11px;color:var(--orange);font-size:27px;font-weight:750;letter-spacing:-1.6px;line-height:1}.mark{display:grid;place-items:center;background:var(--orange);color:white;width:43px;height:43px;border-radius:12px}.mark svg{width:30px;height:30px}.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:9px 14px;font-weight:650;font-size:14px}.primary{background:var(--orange);border-color:var(--orange);color:white}.primary:hover{background:var(--deep)}.whats{background:#176c40;border-color:#176c40;color:white}.whats:hover{background:#105630}
+.intro{margin-top:24px;padding:27px 30px;border-radius:18px;background:linear-gradient(110deg,#983300,#d75308 70%,#f37a27);color:white;display:flex;align-items:center;justify-content:space-between;gap:18px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:750;text-transform:uppercase}.intro h1{font:400 clamp(32px,4vw,56px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:6px 0}.intro p{margin:0;color:#ffe6d0}.intro-badge{border:1px solid #ffffff75;border-radius:30px;padding:8px 14px;font-size:13px;white-space:nowrap}
+.catalog{padding:29px 0 35px}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px}.heading h2,.panel h2{font:400 clamp(28px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:4px 0}.accent{color:var(--orange)}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:18px 0}.chip{border:1px solid var(--line);background:white;color:var(--muted);border-radius:30px;padding:7px 15px;font-weight:650;font-size:13px}.chip.active{color:white;background:var(--orange);border-color:var(--orange)}.search{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #7640190b;display:flex;flex-direction:column}.picture{aspect-ratio:1.4;background:#eadcca;overflow:hidden}.picture img,.picture svg{display:block;width:100%;height:100%;object-fit:cover}.card-body{padding:16px;display:flex;flex-direction:column;flex:1;align-items:flex-start;gap:6px}.tag{font-size:10px;font-weight:750;letter-spacing:1.4px;color:var(--orange);text-transform:uppercase}.card h3{font:400 24px/1.15 Georgia,serif;letter-spacing:-.03em;margin:0}.desc{font-size:13px;color:var(--muted);margin:0 0 5px}.cash{font-size:22px;color:var(--deep);font-weight:750}.label{font-size:11px;color:var(--muted);font-weight:650}.credit{font-size:13px;color:var(--muted)}.card .button{margin-top:auto;width:100%}.prices{padding:4px 0 10px}.empty{padding:30px;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:18px}.payment-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.payment-list span{background:#fff0e2;border:1px solid #f1d5bb;border-radius:30px;color:#803305;padding:7px 13px;font-size:13px;font-weight:650}.contact-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}footer{padding:12px 0 25px;color:var(--muted);font-size:13px}
+dialog{width:min(660px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink);background:white;box-shadow:0 18px 60px #35200e35}dialog::backdrop{background:#2f211a66}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h2{font:400 28px Georgia,serif;margin:0}.note{background:#fff0e2;border-radius:9px;padding:10px;font-size:13px;color:#704324}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item .button{font-size:12px;padding:6px 9px}
+form{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}form label{display:flex;flex-direction:column;gap:4px;font-weight:650;font-size:13px;margin-bottom:10px}form input,form textarea{border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink);width:100%}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.status{font-size:13px;color:var(--deep)}.preview img,.preview svg{max-width:100%;max-height:160px;border-radius:9px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.wrap{width:calc(100% - 24px)}.bar .wrap{justify-content:center}.bar-label{display:none}.header .wrap{min-height:64px}.brand{font-size:21px}.mark{width:35px;height:35px}.header-links{gap:5px}.button{font-size:12px;padding:8px 10px}.intro{margin-top:13px;padding:19px}.intro-badge{display:none}.tools{align-items:stretch;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-body{padding:10px}.card h3{font-size:19px}.cash{font-size:17px}.catalog{padding-top:20px}.heading h2{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span class="bar-label">César Móveis · Atendimento</span><div class="bar-links"><a href="https://wa.me/558398787824" target="_blank" rel="noopener">WhatsApp</a><a href="https://wa.me/558398409494" target="_blank" rel="noopener">WhatsApp 2</a><a href="https://www.instagram.com/cesar.moveisecamasbox/" target="_blank" rel="noopener">Instagram</a></div></div></div>
+<header class="header"><div class="wrap"><a class="brand" href="#inicio"><span class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 29V11l15 12L35 11v18M5 11l15-7 15 7M12 29V17m16 12V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>César Móveis<small>CATÁLOGO</small></span></a><div class="header-links"><a class="button" href="#pagamentos">Pagamentos</a><button class="button" id="open-editor">Editar catálogo</button></div></div></header>
+<main class="wrap" id="inicio">
+<section class="intro"><div><div class="eyebrow">César Móveis</div><h1>Catálogo de produtos</h1><p>Encontre móveis para sua casa e consulte a loja pelo WhatsApp.</p></div><span class="intro-badge">Casa &amp; conforto</span></section>
+<section class="catalog"><div class="heading"><div><div class="eyebrow accent">Nossa seleção</div><h2>Produtos</h2></div><span id="count" class="label"></span></div>
+<div class="tools"><div id="filters" class="filters"></div><input class="search" id="search" type="search" placeholder="Buscar produto" aria-label="Buscar produto"></div>
+<div id="grid" class="grid"></div><p id="empty" class="empty" hidden>Nenhum produto encontrado.</p></section>
+<section class="panel" id="pagamentos"><div class="eyebrow accent">Condições de compra</div><h2>Formas de pagamento</h2><div class="payment-list"><span>Pix</span><span>Crediário</span><span>Boleto bancário</span><span>Cartão de crédito</span></div><p class="desc">Consulte as condições de parcelamento com a loja.</p></section>
+<section class="panel"><div class="eyebrow accent">Atendimento</div><h2>Fale com a César Móveis</h2><div class="contact-links"><a class="button whats" href="https://wa.me/558398787824" target="_blank" rel="noopener">WhatsApp</a><a class="button whats" href="https://wa.me/558398409494" target="_blank" rel="noopener">WhatsApp 2</a><a class="button" href="https://www.instagram.com/cesar.moveisecamasbox/" target="_blank" rel="noopener">@cesar.moveisecamasbox</a><a class="button" href="mailto:recantinhodosmoveis@hotmail.com">E-mail</a></div></section>
+</main>
+<footer class="wrap">César Móveis · Catálogo de produtos</footer>
+<dialog id="editor"><div class="dialog-head"><h2>Editar catálogo</h2><button class="button" id="close-editor">Fechar</button></div>
+<p class="note">As edições ficam neste navegador. Para todos verem, baixe o HTML atualizado e substitua o index.html no GitHub.</p>
+<div class="actions"><button class="button primary" id="new">+ Produto</button><button class="button" id="download">Baixar HTML atualizado</button></div>
+<div id="edit-list"></div>
+<form id="form" hidden>
+<label>Nome<input name="name" required maxlength="90"></label>
+<label>Categoria<input name="category" required maxlength="40"></label>
+<div class="row"><label>À vista (R$)<input name="price" type="number" min="0" step=".01"></label><label>Total a prazo (R$)<input name="credit" type="number" min="0" step=".01"></label></div>
+<label>Quantidade de parcelas<input name="installments" type="number" min="1" max="120" step="1"></label>
+<label>Descrição<textarea name="description" rows="2" maxlength="400"></textarea></label>
+<label>Foto do dispositivo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Ou link direto da imagem<input name="image" type="url" placeholder="https://..."></label>
+<label>Ilustração quando não houver foto<select name="art"><option value="wardrobe">Guarda-roupa</option><option value="sofa">Sofá</option><option value="chair">Poltrona</option><option value="bed">Cama</option><option value="table">Mesa</option><option value="cabinet">Aparador</option></select></label>
+<div id="preview" class="preview"></div><div class="actions"><button class="button primary" type="submit">Salvar produto</button><button class="button" type="button" id="cancel">Cancelar</button></div>
+</form><p id="status" class="status" role="status"></p>
+</dialog>
+<script id="catalog-data" type="application/json" data-version="1">[
+{"id":"1","name":"Sofá","category":"Sala","price":1000,"credit":1500,"installments":11,"description":"","art":"sofa","image":""},
+{"id":"2","name":"Guarda-roupa Caju","category":"Quarto","price":null,"credit":null,"installments":null,"description":"4 portas e 3 gavetas.","art":"wardrobe","image":""}
+]</script>
+<script>
+// Ilustrações locais para os produtos de demonstração.
+let artSequence = 0;
+function furnitureArt(kind) {
+  const id = 'art' + (++artSequence);
+  const ref = name => 'url(#' + id + name + ')';
+  const sofa = (color, dark, light) => `
+    <g fill="#71533a"><path d="M68 183l13 0-5 23-8 0zM229 178l12 0 5 23-8 0zM263 166l10-1 4 19-7 1z"/></g>
+    <path d="M57 112q-1-14 14-17l155-13q18-2 28 11l19 12 1 61-192 26-24-15z" fill="${ref('fabric')}" stroke="${dark}" stroke-width="1.5"/>
+    <path d="M70 101l155-13q17-1 26 10l-3 39-175 19z" fill="${light}"/>
+    <path d="M123 97q-5 13-2 45m58-50q-5 12-2 44" fill="none" stroke="${dark}" opacity=".65" stroke-width="1.6"/>
+    <path d="M72 150l176-19 21 15-188 23z" fill="${light}" stroke="${dark}"/>
+    <path d="M127 144l13 14m43-20l15 14" stroke="${dark}" stroke-width="1.5"/>
+    <path d="M79 168l188-23v28L81 196z" fill="${ref('fabric')}" stroke="${dark}"/>
+    <path d="M53 126q0-10 10-13l13-4q8-1 14 6l11 11v47q0 11-10 15l-23 8-15-9z" fill="${ref('fabric')}" stroke="${dark}" stroke-width="1.5"/>
+    <path d="M55 121l19-8q9-2 16 5l8 9-24 8z" fill="${light}"/>
+    <path d="M246 113l14-6q11-4 18 7l7 10v40l-18 12-19-5z" fill="${ref('fabric')}" stroke="${dark}"/>
+    <path d="M248 113l15-4q8-2 14 7l4 7-21 7z" fill="${light}"/>
+    <path d="M91 108q17 1 28-7 10 12 15 31l-34 9q-7-14-9-33z" fill="#ae7759"/>
+    <path d="M204 99q16 0 30-8 8 12 12 29l-32 8q-8-13-10-29z" fill="#dfcfb3"/>
+    <path d="M102 111q8 5 17-3m95-5q9 4 17-4" stroke="#f5e4ca" opacity=".35" fill="none"/>`;
+  const chair = (color, dark, light) => `
+    <path d="M104 151l-17 54 10 1 26-51m65-4l15 51 10-2-9-55m-68 14l-3 58 11 1 9-60m53-16l21 47 9-3-16-49" fill="${ref('wood')}"/>
+    <path d="M101 108q-10-41 14-52 30-13 69-8 26 3 33 20l-3 63-103 19z" fill="${ref('fabric')}" stroke="${dark}" stroke-width="2"/>
+    <path d="M110 67q24-18 72-14 24 2 29 17l-4 51-92 16z" fill="${light}"/>
+    <path d="M98 135q21-20 72-26 42-5 59 13l-1 20q-22 22-100 25-24-2-30-13z" fill="${ref('fabric')}" stroke="${dark}" stroke-width="2"/>
+    <path d="M101 133q35-22 77-23 34-2 49 12-22 20-99 28-20-1-27-9z" fill="${light}"/>
+    <path d="M94 108l8 32 10 1-5-35m100-6l4 31 10-3-3-30" fill="${ref('wood')}"/>
+    <path d="M88 105q11-7 26-5l4 8-27 6zM204 96q13-7 27-4l3 7-27 7z" fill="${ref('wood')}"/>`;
+  const bed = `
+    <path d="M79 135V61q0-10 10-11l121-8q13-1 15 10v79z" fill="${ref('fabric')}" stroke="#ae9679" stroke-width="2"/>
+    <path d="M90 56l122-8m-100 8v76m29-78v73m29-75v72m27-75v72" stroke="#b5a084" opacity=".7" fill="none"/>
+    <path d="M80 148l-3 42 9 1 8-42m132 2l20 42 9-3-16-48m-47 30l8 39 11-2-3-39" fill="${ref('wood')}"/>
+    <path d="M78 133l136-18 68 41v20l-139 26-65-48z" fill="${ref('wood')}"/>
+    <path d="M77 122l137-18 70 43-140 29-67-38z" fill="#ede2ce" stroke="#c5b398"/>
+    <path d="M144 176l140-29v17l-140 29-67-49v-14z" fill="#d5c5ab"/>
+    <path d="M112 123l105-16 65 40-138 30z" fill="#9b9f86"/>
+    <path d="M122 126l95-14 57 35-124 26z" fill="${ref('fabric')}" opacity=".72"/>
+    <path d="M88 111l46-6 18 13-48 8zM145 103l46-6 19 12-49 8z" fill="#f5e8d2" stroke="#cbb99d"/>`;
+  const table = `
+    <path d="M76 135l-7 66 11 1 15-66m122 5l14 61 11-2-7-67m-76 17l4 65 10-1 4-67m61-29l17 48 9-2-12-50" fill="${ref('wood')}"/>
+    <path d="M53 120q0-19 101-31 102-9 130 15v12q-9 26-119 36-96 5-112-20z" fill="#745038"/>
+    <ellipse cx="169" cy="115" rx="116" ry="30" transform="rotate(-5 169 115)" fill="${ref('wood')}"/>
+    <g stroke="#ddad78" opacity=".35" fill="none"><path d="M68 124q92-35 198-21m-190 28q96-36 190-23m-172 30q86-30 154-23"/></g>
+    <path d="M143 108q-8-10-3-19l7-11V65h11v13l8 12q5 12-6 19z" fill="#d5c2a0" stroke="#aa9070"/>
+    <ellipse cx="152" cy="65" rx="6" ry="2" fill="#897258"/>
+    <path d="M151 65q-1-20-13-33m13 33q7-22 17-31" stroke="#6b7955" stroke-width="2" fill="none"/>
+    <g fill="#798467"><ellipse cx="138" cy="33" rx="4" ry="10" transform="rotate(-40 138 33)"/><ellipse cx="168" cy="35" rx="4" ry="10" transform="rotate(38 168 35)"/></g>`;
+  const cabinet = `
+    <path d="M77 167l-3 26 9 1 7-24m123-5l6 26 9-1-3-29m23-7l8 22 8-2-6-23" fill="${ref('wood')}"/>
+    <path d="M68 69l160-12 32 15v91l-32 15-160 13z" fill="${ref('wood')}" stroke="#725039" stroke-width="2"/>
+    <path d="M68 69l160-12 32 15-162 14z" fill="#bd9469"/>
+    <path d="M98 86l130-13v104L98 190z" fill="#a17a53"/>
+    <path d="M73 76l151 9v88L73 187z" fill="${ref('wood')}"/>
+    <path d="M76 80l69 5v96l-69 6zm72 6l74 3v82l-74 10z" fill="#a77b50" stroke="#765338" stroke-width="1.5"/>
+    <g stroke="#d0a171" stroke-width="1.2" opacity=".65">${Array.from({length:18},(_,i)=>`<path d="M${80+i*8} ${82+i*.4}v${101-i*.9}"/>`).join('')}</g>
+    <path d="M139 119v18m14-17v18" stroke="#65462f" stroke-width="3" stroke-linecap="round"/>`;
+  const bodies = {
+    sofa: sofa('#cbb99c','#a38b6b','#e4d5bb'),
+    sofaGreen: sofa('#9da58b','#78816c','#b7bda4'),
+    chair: chair('#bd8b6a','#96684c','#d5aa87'),
+    chairCream: chair('#cbb99a','#a58f70','#e3d4b9'),
+    bed, table, cabinet
+  };
+  const body = bodies[kind] || bodies.cabinet;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 224" role="img" aria-label="Ilustração de móvel">
+    <defs>
+      <linearGradient id="${id}bg" x2=".8" y2="1"><stop stop-color="#f1e9dc"/><stop offset="1" stop-color="#d9c8b2"/></linearGradient>
+      <linearGradient id="${id}floor" x2=".6" y2="1"><stop stop-color="#ded0bb"/><stop offset="1" stop-color="#cbb69b"/></linearGradient>
+      <linearGradient id="${id}fabric" x2=".12" y2="1"><stop stop-color="#dfd0b7"/><stop offset=".48" stop-color="${kind.startsWith('chair')?'#bd916f':kind==='sofaGreen'?'#9da58b':'#cbb99c'}"/><stop offset="1" stop-color="${kind.startsWith('chair')?'#a67655':kind==='sofaGreen'?'#79816b':'#ae9879'}"/></linearGradient>
+      <linearGradient id="${id}wood" x2=".25" y2="1"><stop stop-color="#b88b5d"/><stop offset=".55" stop-color="#94683f"/><stop offset="1" stop-color="#694a31"/></linearGradient>
+      <filter id="${id}blur"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <rect width="320" height="224" fill="${ref('bg')}"/>
+    <path d="M0 166l320-9v67H0z" fill="${ref('floor')}"/>
+    <path d="M0 165l320-9" stroke="#c7b69e"/>
+    <path d="M0 0h84L0 112z" fill="#fff7e7" opacity=".35"/>
+    <ellipse cx="165" cy="195" rx="115" ry="14" fill="#65503a" opacity=".24" filter="${ref('blur')}"/>
+    ${body}
+  </svg>`;
+}
+
+const originalPage='<!doctype html>\n'+document.documentElement.outerHTML;
+const dataNode=document.getElementById('catalog-data');
+const embedded=JSON.parse(dataNode.textContent);
+const localKey='cesar-simple-'+dataNode.dataset.version;
+const $=s=>document.querySelector(s);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let products=structuredClone(embedded), active='Todos', editing=null, photo='';
+try{const saved=JSON.parse(localStorage.getItem(localKey));if(Array.isArray(saved))products=saved}catch{}
+function wardrobeArt(){
+return '<svg viewBox="0 0 320 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de guarda-roupa"><defs><linearGradient id="wardbg" x2=".8" y2="1"><stop stop-color="#f3e9db"/><stop offset="1" stop-color="#d9c6ad"/></linearGradient><linearGradient id="wardwood" x2="1" y2="1"><stop stop-color="#bd9466"/><stop offset=".5" stop-color="#a57a50"/><stop offset="1" stop-color="#795335"/></linearGradient></defs><rect width="320" height="224" fill="url(#wardbg)"/><path d="M0 177l320-9v56H0z" fill="#d4bfa2"/><ellipse cx="163" cy="199" rx="101" ry="9" fill="#8a7053" opacity=".25"/><path d="M88 181l-3 16 10 1 5-17m104-1 4 15 9-1-2-17" fill="#725039"/><path d="M79 42l121-8 32 13v133l-30 14-123 5z" fill="url(#wardwood)" stroke="#765335" stroke-width="2"/><path d="M79 42l121-8 32 13-125 10z" fill="#cda77b"/><path d="M202 55l30-8v133l-30 14z" fill="#87613e"/><path d="M84 49l116 8v103L84 170z" fill="#b68e60" stroke="#795838"/><path d="M113 51v116m29-114v111m29-109v107" stroke="#765637" stroke-width="1.8"/><path d="M107 97v20m11-20v20m47-17v19m11-18v19" stroke="#61432c" stroke-width="2.5" stroke-linecap="round"/><path d="M84 170l116-10v11L84 181zm0 11l116-10v11L84 191zm0 10l116-9v10l-116 5z" fill="#ad8154" stroke="#765637"/><path d="M124 172l32-3m-32 14l32-3m-32 12l32-2" stroke="#65462c" stroke-width="2.5" stroke-linecap="round"/></svg>';
+}
+function imageUrl(value){if(!value)return '';if(/^data:image\/(jpeg|png|webp);base64,/i.test(value))return value;try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function artNode(p){const box=el('div','picture');const url=imageUrl(p.image);
+ if(url){const img=el('img');img.src=url;img.alt=p.name;img.loading='lazy';img.onerror=()=>{box.innerHTML=p.art==='wardrobe'?wardrobeArt():furnitureArt(p.art)};box.append(img)}
+ else box.innerHTML=p.art==='wardrobe'?wardrobeArt():furnitureArt(p.art);
+ return box}
+function render(){
+ const cats=['Todos',...new Set(products.map(p=>p.category))];if(!cats.includes(active))active='Todos';
+ $('#filters').replaceChildren();cats.forEach(c=>{const b=el('button','chip'+(active===c?' active':''),c);b.onclick=()=>{active=c;render()};$('#filters').append(b)});
+ const q=$('#search').value.trim().toLocaleLowerCase('pt-BR');const list=products.filter(p=>(active==='Todos'||p.category===active)&&[p.name,p.category,p.description].join(' ').toLocaleLowerCase('pt-BR').includes(q));
+ $('#grid').replaceChildren();$('#count').textContent=list.length+' produto'+(list.length===1?'':'s');$('#empty').hidden=!!list.length;
+ list.forEach(p=>{const card=el('article','card');card.append(artNode(p));const body=el('div','card-body');body.append(el('div','tag',p.category),el('h3','',p.name));if(p.description)body.append(el('p','desc',p.description));
+ const prices=el('div','prices');if(p.price!=null){prices.append(el('div','label','À vista'),el('div','cash',money(p.price)))}else prices.append(el('div','cash','Consulte o preço'));
+ if(p.credit!=null&&p.installments){const cents=Math.round(p.credit*100), each=Math.round(cents/p.installments), approx=each*p.installments!==cents?'aprox. ':'';prices.append(el('div','credit','A prazo: '+p.installments+'x de '+approx+money(each/100)+' · total '+money(p.credit)))}
+ const a=el('a','button whats','Consultar no WhatsApp');a.href='https://wa.me/558398787824?text='+encodeURIComponent('Olá! Tenho interesse em '+p.name+'.');a.target='_blank';a.rel='noopener';body.append(prices,a);card.append(body);$('#grid').append(card)});
+}
+function save(){try{localStorage.setItem(localKey,JSON.stringify(products));return true}catch{$('#status').textContent='Espaço local insuficiente. Use uma foto menor.';return false}}
+function listEditor(){const box=$('#edit-list');box.replaceChildren();products.forEach(p=>{const row=el('div','item');row.append(el('span','',p.name));const actions=el('div','actions');const edit=el('button','button','Editar');edit.onclick=()=>openForm(p);const del=el('button','button','Excluir');del.onclick=()=>{if(!confirm('Excluir '+p.name+' do catálogo local?'))return;const old=products;products=products.filter(x=>x.id!==p.id);if(!save()){products=old;return}closeForm();render();listEditor()};actions.append(edit,del);row.append(actions);box.append(row)})}
+function closeForm(){editing=null;photo='';$('#form').hidden=true;$('#form').reset();$('#preview').replaceChildren()}
+function openForm(p){closeForm();editing=p?.id||null;photo=p?.image||'';const f=$('#form');f.hidden=false;f.elements.name.value=p?.name||'';f.elements.category.value=p?.category||'';f.elements.price.value=p?.price??'';f.elements.credit.value=p?.credit??'';f.elements.installments.value=p?.installments??'';f.elements.description.value=p?.description||'';f.elements.art.value=p?.art||'wardrobe';if(/^https?:/i.test(photo))f.elements.image.value=photo;f.scrollIntoView({block:'nearest'});f.elements.name.focus()}
+$('#open-editor').onclick=()=>{closeForm();listEditor();$('#status').textContent='';$('#editor').showModal()};
+$('#close-editor').onclick=()=>$('#editor').close();$('#new').onclick=()=>openForm(null);$('#cancel').onclick=closeForm;
+$('#form').elements.photo.onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const bmp=await createImageBitmap(file);const scale=Math.min(1,1000/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();photo=c.toDataURL('image/webp',.8);$('#form').elements.image.value='';const img=el('img');img.src=photo;$('#preview').replaceChildren(img)}catch{$('#status').textContent='Não foi possível abrir a foto.'}};
+$('#form').elements.image.oninput=e=>{if(e.target.value){photo='';$('#form').elements.photo.value=''}};
+$('#form').onsubmit=e=>{e.preventDefault();const f=e.currentTarget.elements;const credit=f.credit.value===''?null:Number(f.credit.value), installments=f.installments.value===''?null:Number(f.installments.value);if((credit===null)!==(installments===null)){$('#status').textContent='Preencha o total a prazo e a quantidade de parcelas juntos.';return}
+ const p={id:editing||Date.now().toString(),name:f.name.value.trim(),category:f.category.value.trim(),price:f.price.value===''?null:Number(f.price.value),credit,installments,description:f.description.value.trim(),art:f.art.value,image:imageUrl(f.image.value)||photo};if(!p.name||!p.category)return;
+ const old=products;products=editing?products.map(x=>x.id===editing?p:x):[...products,p];if(!save()){products=old;return}closeForm();render();listEditor();$('#status').textContent='Produto salvo neste navegador.'};
+$('#download').onclick=()=>{const doc=new DOMParser().parseFromString(originalPage,'text/html');const node=doc.getElementById('catalog-data');node.textContent=JSON.stringify(products).replace(/</g,'\\u003c');node.dataset.version=Date.now().toString();const blob=new Blob(['<!doctype html>\n'+doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#status').textContent='HTML baixado. Publique o arquivo index.html no GitHub.'};
+render();
+</script>
+</body>
+</html>
